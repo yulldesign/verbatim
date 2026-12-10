@@ -61,7 +61,81 @@ TYPE_COLORS = {
     "transcript": "#3b82f6", "source": "#f59e0b", "insight": "#10b981",
     "query-output": "#64748b", "synthesis": "#d946ef", "project": "#8b5cf6",
 }
-D3_URL = "https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"
+# Graph rendering, written into the page itself: no external library, no network access.
+GRAPH_JS = r"""
+const svg=document.querySelector("svg"),tip=document.getElementById("tip");
+const W=innerWidth,H=innerHeight-58;
+
+const byId={};nodes.forEach(n=>byId[n.id]=n);
+const deg={},edges=[];
+links.forEach(l=>{const s=byId[l.source],t=byId[l.target];if(!s||!t)return;
+  deg[l.source]=(deg[l.source]||0)+1;deg[l.target]=(deg[l.target]||0)+1;edges.push({s:s,t:t,kind:l.kind})});
+
+// deterministic start positions: the same vault always draws the same graph
+let seed=20261210;const rnd=()=>{seed=(seed*1664525+1013904223)%4294967296;return seed/4294967296};
+nodes.forEach(n=>{const a=rnd()*6.283,r=rnd()*Math.min(W,H)*.4;n.x=W/2+Math.cos(a)*r;n.y=H/2+Math.sin(a)*r});
+
+// the browser parses these inside <svg>, so no namespace juggling is needed
+svg.innerHTML='<g id="vp"><g>'
+  +edges.map(e=>'<line stroke="#a8a29e" stroke-opacity=".5"'+(e.kind==="wikilink"?' stroke-dasharray="3 3"':'')+'/>').join("")
+  +'</g><g>'
+  +nodes.map(n=>'<circle r="'+(5+Math.min(10,(deg[n.id]||0)*1.2))+'" fill="'+(colors[n.type]||"#a8a29e")
+    +'" stroke="var(--bg)" stroke-width="1.5" style="cursor:pointer"/>').join("")
+  +'</g></g>';
+const g=svg.querySelector("#vp"),lines=svg.getElementsByTagName("line"),circles=svg.getElementsByTagName("circle");
+edges.forEach((e,i)=>e.el=lines[i]);
+
+// view: pan with a drag on the background, zoom with the wheel, move a node by dragging it
+let tx=0,ty=0,sc=1,moved=false,drag=null,pan=null;
+const apply=()=>g.setAttribute("transform","translate("+tx+","+ty+") scale("+sc+")");
+const toGraph=ev=>{const r=svg.getBoundingClientRect();
+  return{x:(ev.clientX-r.left-tx)/sc,y:(ev.clientY-r.top-ty)/sc}};
+
+nodes.forEach((n,i)=>{const c=n.el=circles[i];
+  c.addEventListener("mousemove",ev=>{tip.style.display="block";tip.style.left=(ev.clientX+12)+"px";
+    tip.style.top=(ev.clientY+12)+"px";tip.textContent=n.title+" \u00b7 "+n.type+(n.participant?" \u00b7 "+n.participant:"")});
+  c.addEventListener("mouseout",()=>tip.style.display="none");
+  c.addEventListener("click",()=>{if(!moved&&n.href)window.open(n.href,"_blank")})});
+
+function draw(){edges.forEach(e=>{e.el.setAttribute("x1",e.s.x);e.el.setAttribute("y1",e.s.y);
+    e.el.setAttribute("x2",e.t.x);e.el.setAttribute("y2",e.t.y)});
+  nodes.forEach(n=>{n.el.setAttribute("cx",n.x);n.el.setAttribute("cy",n.y)})}
+
+function fit(){let x0=1/0,y0=1/0,x1=-1/0,y1=-1/0;
+  nodes.forEach(n=>{x0=Math.min(x0,n.x);y0=Math.min(y0,n.y);x1=Math.max(x1,n.x);y1=Math.max(y1,n.y)});
+  const w=Math.max(1,x1-x0),h=Math.max(1,y1-y0),pad=60;
+  sc=Math.min(2,Math.max(.2,Math.min((W-pad*2)/w,(H-pad*2)/h)));
+  tx=(W-w*sc)/2-x0*sc;ty=(H-h*sc)/2-y0*sc;apply()}
+
+// Fruchterman-Reingold: repulsion k^2/d between every pair, attraction d^2/k along edges, cooling
+const k=Math.sqrt(W*H/Math.max(1,nodes.length))*.5;
+let temp=Math.min(W,H)/6,left=400;
+function tick(){
+  nodes.forEach(n=>{n.dx=0;n.dy=0});
+  for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){
+    const a=nodes[i],b=nodes[j],dx=a.x-b.x,dy=a.y-b.y,d=Math.hypot(dx,dy)||.01,f=k*k/d/d;
+    a.dx+=dx*f;a.dy+=dy*f;b.dx-=dx*f;b.dy-=dy*f}
+  edges.forEach(e=>{const dx=e.s.x-e.t.x,dy=e.s.y-e.t.y,d=Math.hypot(dx,dy)||.01,f=d*d/k/d;
+    e.s.dx-=dx*f;e.s.dy-=dy*f;e.t.dx+=dx*f;e.t.dy+=dy*f});
+  nodes.forEach(n=>{const d=Math.hypot(n.dx,n.dy)||.01,m=Math.min(d,temp);n.x+=n.dx/d*m;n.y+=n.dy/d*m});
+  temp*=.98;draw();
+  if(--left>0)requestAnimationFrame(tick);else fit()}
+requestAnimationFrame(tick);
+
+svg.addEventListener("wheel",ev=>{ev.preventDefault();
+  const r=svg.getBoundingClientRect(),mx=ev.clientX-r.left,my=ev.clientY-r.top,
+    s=Math.min(4,Math.max(.1,sc*(ev.deltaY<0?1.1:1/1.1)));
+  tx=mx-(mx-tx)*s/sc;ty=my-(my-ty)*s/sc;sc=s;apply()},{passive:false});
+svg.addEventListener("pointerdown",ev=>{moved=false;
+  const hit=nodes.find(n=>n.el===ev.target);
+  if(hit){const p=toGraph(ev);drag={n:hit,ox:p.x-hit.x,oy:p.y-hit.y}}
+  else{pan={x:ev.clientX-tx,y:ev.clientY-ty}}
+  svg.setPointerCapture(ev.pointerId)});
+svg.addEventListener("pointermove",ev=>{
+  if(drag){moved=true;const p=toGraph(ev);drag.n.x=p.x-drag.ox;drag.n.y=p.y-drag.oy;draw()}
+  else if(pan){moved=true;tx=ev.clientX-pan.x;ty=ev.clientY-pan.y;apply()}});
+addEventListener("pointerup",()=>{drag=null;pan=null});
+"""
 
 STOP_WORDS = set("""
 the a an is are of in for to with and or that this it be have has was were their they we
@@ -1162,20 +1236,9 @@ def cmd_graph_html(ctx: Ctx, args):
 svg{{width:100vw;height:calc(100vh - 58px);display:block;background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:18px 18px}}
 #tip{{position:fixed;pointer-events:none;background:var(--card);border:1px solid var(--line);padding:6px 9px;border-radius:6px;font-size:12px;display:none;max-width:280px}}
 </style></head><body><header><h1>Verbatim Graph</h1><span class="muted">{len(nodes)} notes · {len(edges)} links · click a node to open it</span><div>{legend}</div></header>
-<svg></svg><div id="tip"></div><script src="{D3_URL}"></script><script>
-const nodes={json.dumps(nodes, ensure_ascii=False)};const links={json.dumps([{"source": e["from"], "target": e["to"], "kind": e["kind"]} for e in edges], ensure_ascii=False)};
-const colors={json.dumps(TYPE_COLORS)};const svg=d3.select("svg"),W=innerWidth,H=innerHeight-58,g=svg.append("g");
-svg.call(d3.zoom().scaleExtent([.2,4]).on("zoom",e=>g.attr("transform",e.transform)));
-const deg={{}};links.forEach(l=>{{deg[l.source]=(deg[l.source]||0)+1;deg[l.target]=(deg[l.target]||0)+1}});
-const sim=d3.forceSimulation(nodes).force("link",d3.forceLink(links).id(d=>d.id).distance(60)).force("charge",d3.forceManyBody().strength(-140)).force("center",d3.forceCenter(W/2,H/2)).force("collide",d3.forceCollide(14));
-const link=g.append("g").attr("stroke","#a8a29e").attr("stroke-opacity",.5).selectAll("line").data(links).join("line").attr("stroke-dasharray",d=>d.kind==="wikilink"?"3 3":null);
-const tip=document.getElementById("tip");
-const node=g.append("g").selectAll("circle").data(nodes).join("circle").attr("r",d=>5+Math.min(10,(deg[d.id]||0)*1.2)).attr("fill",d=>colors[d.type]||"#a8a29e").attr("stroke","var(--bg)").attr("stroke-width",1.5).style("cursor","pointer")
-.on("mousemove",(e,d)=>{{tip.style.display="block";tip.style.left=(e.clientX+12)+"px";tip.style.top=(e.clientY+12)+"px";tip.textContent=d.title+" · "+d.type+(d.participant?" · "+d.participant:"")}})
-.on("mouseout",()=>tip.style.display="none").on("click",(e,d)=>{{if(d.href)window.open(d.href,"_blank")}})
-.call(d3.drag().on("start",(e,d)=>{{if(!e.active)sim.alphaTarget(.3).restart();d.fx=d.x;d.fy=d.y}}).on("drag",(e,d)=>{{d.fx=e.x;d.fy=e.y}}).on("end",(e,d)=>{{if(!e.active)sim.alphaTarget(0);d.fx=null;d.fy=null}}));
-sim.on("tick",()=>{{link.attr("x1",d=>d.source.x).attr("y1",d=>d.source.y).attr("x2",d=>d.target.x).attr("y2",d=>d.target.y);node.attr("cx",d=>d.x).attr("cy",d=>d.y)}});
-</script></body></html>"""
+<svg></svg><div id="tip"></div><script>
+const nodes={json.dumps(nodes, ensure_ascii=False)};const links={json.dumps([{"source": e["from"], "target": e["to"], "kind": e["kind"]} for e in edges], ensure_ascii=False)};const colors={json.dumps(TYPE_COLORS)};
+</script><script>{GRAPH_JS}</script></body></html>"""
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     Path(args.out).write_text(page, encoding="utf-8")
     print(f"graph ({len(nodes)} nodes, {len(edges)} links) -> {args.out}")
@@ -1359,7 +1422,7 @@ def main(argv=None):
     p.add_argument("ref", nargs="?"); p.set_defaults(fn=cmd_project)
     p = sp.add_parser("export-csv", help="export notes to CSV")
     p.add_argument("--type", action="append", default=None); p.add_argument("--project"); p.add_argument("--out"); p.set_defaults(fn=cmd_export_csv)
-    p = sp.add_parser("graph-html", help="standalone D3 graph page")
+    p = sp.add_parser("graph-html", help="standalone interactive graph page, no external library")
     p.add_argument("--out", default="exports/graph.html"); p.add_argument("--project"); p.set_defaults(fn=cmd_graph_html)
     p = sp.add_parser("canvas-html", help="render graph/canvas.json as an affinity board")
     p.add_argument("--canvas"); p.add_argument("--out"); p.set_defaults(fn=cmd_canvas_html)

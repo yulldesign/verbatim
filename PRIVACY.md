@@ -44,10 +44,8 @@ Nothing, apart from the Notion backend described above, which you choose and aut
 declares no connector of its own and calls no other external service. There is no network access in the
 Python script: it never opens a connection.
 
-One file it writes does reach the network, in your browser rather than from the script. The interactive graph
-produced by `graph-html` carries a `<script src>` tag for the d3 library on `cdnjs.cloudflare.com`, fetched
-when you open that page. It is a library download; none of your notes, quotes or participant names are sent
-with it. Open the file offline and the graph simply does not draw.
+The pages it writes do not reach the network either. The interactive graph and the affinity board carry their
+own rendering code, reference no external library and no remote address, and work with the machine offline.
 
 ## Retention and deletion
 

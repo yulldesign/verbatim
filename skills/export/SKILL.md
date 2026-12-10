@@ -16,8 +16,8 @@ Columns: title, type, participant, company, confidence, status, tags, date_creat
 UTF-8 with BOM so Excel opens accents correctly. Report the row count and path.
 
 ## graph
-`<script> graph-html --out exports/graph-<today>.html [--project <name>]` - a self-contained page (loads D3
-from cdnjs). Works offline except for that script.
+`<script> graph-html --out exports/graph-<today>.html [--project <name>]` - a self-contained page: its
+rendering code travels with it, no external library, works offline.
 
 ## canvas
 `<script> canvas-html --out exports/canvas-<today>.html` and/or `<script> canvas-obsidian`. For an image,

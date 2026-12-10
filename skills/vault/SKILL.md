@@ -128,7 +128,7 @@ exact, fast and does not spend tokens.
 | `patterns [--min 2] [--since DATE]` | Tags shared by 2+ participants, saturation signal |
 | `project list/resolve/snapshot <project>` | Project membership from its filters |
 | `export-csv [--type T] [--project P] --out F` | CSV export (Excel-friendly) |
-| `graph-html --out F [--project P]` | Standalone D3 graph page |
+| `graph-html --out F [--project P]` | Standalone interactive graph page, no external library |
 | `canvas-check [--canvas F] [--project P]` | Validate a canvas: JSON, colours, every insight in scope exactly once |
 | `canvas-html` | Render `graph/canvas.json` as an affinity board |
 | `slug "<title>"` | File-name slug |

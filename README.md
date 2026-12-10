@@ -510,11 +510,10 @@ The global option `--notes-json <file>` runs the read commands on the Notion cac
 Interviews contain personal data. Verbatim keeps them where you work: your disk, and Claude during the
 session. It sends them nowhere else on its own.
 
-Two things do leave the machine, and only because you asked for them. If you choose the **Notion** backend,
-your notes are written to your own Notion workspace, through the connector you authorized in Claude - that
-one does carry your research. And the page produced by `graph-html` loads the d3 library from
-`cdnjs.cloudflare.com` when you open it in a browser: that is a library download, nothing of your research
-travels with it. The Python script itself never opens a network connection.
+One thing does leave the machine, and only because you asked for it: if you choose the **Notion** backend,
+your notes are written to your own Notion workspace, through the connector you authorized in Claude. Nothing
+else goes anywhere. The script opens no network connection, and the pages it writes - the graph and the
+affinity board - carry their own code, so they load no external library and work offline.
 
 For a study versioned with git, add to its `.gitignore`:
 
