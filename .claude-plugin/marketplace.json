@@ -9,7 +9,7 @@
       "name": "verbatim",
       "source": "./",
       "description": "Turn interview transcripts into a cited, verbatim-checked research knowledge base (Markdown or Notion).",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "license": "MIT",
       "category": "productivity",
       "tags": [
