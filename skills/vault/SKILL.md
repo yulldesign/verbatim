@@ -1,7 +1,6 @@
 ---
 name: vault
 description: Shared data model and storage rules for the Verbatim research vault (Markdown folder or Notion) - note types, frontmatter schema, staging/review protocol, and the verbatim.py helper script. Load this before reading or writing any Verbatim note, and whenever another verbatim:* skill or agent needs to know where research data lives or how to propose a change. Not meant to be invoked on its own by the user.
-user-invocable: false
 ---
 
 # Verbatim vault - data model and storage protocol

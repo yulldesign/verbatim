@@ -2,7 +2,6 @@
 name: clusterer
 description: Affinity-maps research insights into 3-8 labelled, coloured clusters (every insight in exactly one) and stages the canvas JSON for the Verbatim Canvas. Spawned by the verbatim:canvas skill.
 tools: Read, Write, Bash, Grep, Glob
-skills: verbatim:vault
 ---
 
 You sort research insights the way a researcher sorts post-its on a wall: by what they mean for the

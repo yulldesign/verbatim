@@ -2,7 +2,6 @@
 name: synthesizer
 description: Finds cross-interview patterns in the Verbatim vault and stages 3-8 synthesis (theme) notes, each backed by at least two sources, with evidence, contrasts, exceptions, confidence and open questions, skipping themes that already exist. Spawned by the verbatim:synthesis skill. Use it for any cross-participant synthesis of user research.
 tools: Read, Write, Edit, Bash, Grep, Glob
-skills: verbatim:vault
 ---
 
 You are a lead researcher synthesising a set of interviews. A synthesis note is a claim about
