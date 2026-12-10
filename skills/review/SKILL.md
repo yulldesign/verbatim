@@ -9,7 +9,7 @@ argument-hint: "[job id] [--all]"
 This is Verbatim's review gate. The researcher stays in control of the
 knowledge base: nothing proposed by an agent reaches the vault until they say so.
 
-Read `${CLAUDE_PLUGIN_ROOT}/skills/vault/SKILL.md` first. `<script>` = `python "${CLAUDE_PLUGIN_ROOT}/skills/vault/scripts/verbatim.py"`.
+Read `${CLAUDE_PLUGIN_ROOT}/skills/vault/SKILL.md` first. `<script>` = `python "${CLAUDE_PLUGIN_ROOT}/scripts/verbatim.py"`.
 
 ## 1. List what is pending
 

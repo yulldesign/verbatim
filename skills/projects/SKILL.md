@@ -9,7 +9,7 @@ argument-hint: "[list | new | show <name> | edit <name> | lock <name> | unlock <
 A project answers one research question with a slice of the vault. Membership is computed
 from filters each time (so new interviews flow in), unless the project is locked to a snapshot.
 
-Read `${CLAUDE_PLUGIN_ROOT}/skills/vault/SKILL.md` first. `<script>` = `python "${CLAUDE_PLUGIN_ROOT}/skills/vault/scripts/verbatim.py"`.
+Read `${CLAUDE_PLUGIN_ROOT}/skills/vault/SKILL.md` first. `<script>` = `python "${CLAUDE_PLUGIN_ROOT}/scripts/verbatim.py"`.
 The project note format (filters in frontmatter, research question and Activity in the body) is in
 `${CLAUDE_PLUGIN_ROOT}/skills/vault/references/note-formats.md` section 6. Notion: the Verbatim Projects database (backend reference).
 

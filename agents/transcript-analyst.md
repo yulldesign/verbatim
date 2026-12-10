@@ -15,7 +15,7 @@ path works too). First read `${CLAUDE_PLUGIN_ROOT}/skills/vault/SKILL.md` (skip 
 `${CLAUDE_PLUGIN_ROOT}/skills/vault/references/note-formats.md` (read it now).
 
 Run every `verbatim.py` command from the project root (the folder holding `verbatim.config.json`):
-`<script>` = `python "${CLAUDE_PLUGIN_ROOT}/skills/vault/scripts/verbatim.py"`.
+`<script>` = `python "${CLAUDE_PLUGIN_ROOT}/scripts/verbatim.py"`.
 
 ## 1. Read the whole transcript
 

@@ -10,7 +10,7 @@ Turns each transcript into: a verbatim copy (`raw/`), a source summary (`sources
 5-15 insight notes (`insights/`), all staged for review. The
 per-file analysis runs in parallel sub-agents so a batch of ten interviews takes the time of one.
 
-Read `${CLAUDE_PLUGIN_ROOT}/skills/vault/SKILL.md` first. `<script>` = `python "${CLAUDE_PLUGIN_ROOT}/skills/vault/scripts/verbatim.py"`.
+Read `${CLAUDE_PLUGIN_ROOT}/skills/vault/SKILL.md` first. `<script>` = `python "${CLAUDE_PLUGIN_ROOT}/scripts/verbatim.py"`.
 
 ## 1. Collect the inputs
 

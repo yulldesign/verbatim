@@ -9,7 +9,7 @@ argument-hint: "[person or company name]"
 The who-said-what view. Counts and memberships come from the script, so they are exact;
 Claude adds the reading of the notes.
 
-Read `${CLAUDE_PLUGIN_ROOT}/skills/vault/SKILL.md` first. `<script>` = `python "${CLAUDE_PLUGIN_ROOT}/skills/vault/scripts/verbatim.py"`.
+Read `${CLAUDE_PLUGIN_ROOT}/skills/vault/SKILL.md` first. `<script>` = `python "${CLAUDE_PLUGIN_ROOT}/scripts/verbatim.py"`.
 Remember: `participant` and `company` can hold comma-separated names (merged notes) - the script already
 splits them; do the same if you read frontmatter yourself.
 

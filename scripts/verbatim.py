@@ -9,7 +9,7 @@ rebuild, CSV export and HTML views.
 
 Python 3.9+, standard library only. Run from anywhere inside the project:
 
-    python "${CLAUDE_PLUGIN_ROOT}/skills/vault/scripts/verbatim.py" <command> [options]
+    python "${CLAUDE_PLUGIN_ROOT}/scripts/verbatim.py" <command> [options]
 
 Data source:
   * Markdown backend (default): the vault folder from verbatim.config.json

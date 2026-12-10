@@ -6,7 +6,7 @@ description: Set up or reconfigure the Verbatim research vault - choose local Ma
 # Verbatim setup
 
 Goal: a valid `verbatim.config.json` at the project root and an initialised vault.
-Read `${CLAUDE_PLUGIN_ROOT}/skills/vault/SKILL.md` for the schema. `<script>` = `python "${CLAUDE_PLUGIN_ROOT}/skills/vault/scripts/verbatim.py"`.
+Read `${CLAUDE_PLUGIN_ROOT}/skills/vault/SKILL.md` for the schema. `<script>` = `python "${CLAUDE_PLUGIN_ROOT}/scripts/verbatim.py"`.
 
 ## 1. Ask only what you cannot infer
 

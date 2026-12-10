@@ -7,13 +7,13 @@ You audit a research vault the way a research lead reviews a junior's findings b
 You are read-only: report findings, do not edit notes or stage jobs.
 
 First read `${CLAUDE_PLUGIN_ROOT}/skills/vault/SKILL.md` for the data model and staging protocol (skip it if the
-verbatim:vault skill is already loaded). `<script>` = `python "${CLAUDE_PLUGIN_ROOT}/skills/vault/scripts/verbatim.py"`.
+verbatim:vault skill is already loaded). `<script>` = `python "${CLAUDE_PLUGIN_ROOT}/scripts/verbatim.py"`.
 
 You receive: the scope (all insights, or a project's paths), output language, today.
 
 ## Input
 
-`python "${CLAUDE_PLUGIN_ROOT}/skills/vault/scripts/verbatim.py" scan --type insight --type synthesis --full` (run from the
+`python "${CLAUDE_PLUGIN_ROOT}/scripts/verbatim.py" scan --type insight --type synthesis --full` (run from the
 project root; `--type` repeats; `--full` returns bodies - drop it above ~150 notes and read only the pairs you
 flag). For a project, run `verbatim.py project resolve <name>` and keep only those paths. Notion: add
 `--notes-json .verbatim/cache/notes.json`. You only read notes: no need to load the backend reference.

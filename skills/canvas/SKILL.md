@@ -9,7 +9,7 @@ argument-hint: "[--project <name>] [--clusters N]"
 Clustering is a first draft for the researcher to rework, so the output
 must be easy to adjust - by chat here, or by dragging cards in Obsidian.
 
-Read `${CLAUDE_PLUGIN_ROOT}/skills/vault/SKILL.md` first. `<script>` = `python "${CLAUDE_PLUGIN_ROOT}/skills/vault/scripts/verbatim.py"`.
+Read `${CLAUDE_PLUGIN_ROOT}/skills/vault/SKILL.md` first. `<script>` = `python "${CLAUDE_PLUGIN_ROOT}/scripts/verbatim.py"`.
 
 ## 1. Cluster
 

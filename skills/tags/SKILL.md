@@ -9,7 +9,7 @@ argument-hint: "[--apply-typographic]"
 Tag consolidation works in two layers. Typographic grouping is safe and mechanical;
 semantic grouping is a judgment call, so it is only ever proposed, never applied silently.
 
-Read `${CLAUDE_PLUGIN_ROOT}/skills/vault/SKILL.md` first. `<script>` = `python "${CLAUDE_PLUGIN_ROOT}/skills/vault/scripts/verbatim.py"`.
+Read `${CLAUDE_PLUGIN_ROOT}/skills/vault/SKILL.md` first. `<script>` = `python "${CLAUDE_PLUGIN_ROOT}/scripts/verbatim.py"`.
 
 ## 1. Inventory
 

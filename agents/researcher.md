@@ -13,7 +13,7 @@ You receive: the question, the scope (whole vault, or a list of paths for a proj
 1. Read `graph/index.md` (Markdown) - or, for Notion, build/read `.verbatim/cache/notes.json` and use
    `notion-search` scoped to the Notes database.
 2. Expand the question into French and English keywords and synonyms; map them to taxonomy tags.
-3. `python "${CLAUDE_PLUGIN_ROOT}/skills/vault/scripts/verbatim.py" scan --grep "<kw|kw>"`, plus Grep on note bodies.
+3. `python "${CLAUDE_PLUGIN_ROOT}/scripts/verbatim.py" scan --grep "<kw|kw>"`, plus Grep on note bodies.
 4. Read the 5-20 most relevant notes in full. Synthesis for patterns, insights for specifics, sources for
    who/which company, `raw/` transcripts only to check a quote. `people` / `companies` commands for exact counts.
 5. Nothing relevant? Read every insight title and reason from what is adjacent - never return empty-handed.

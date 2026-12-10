@@ -12,7 +12,7 @@ verbatim:vault skill is already loaded).
 
 You receive: staging job folder, the scope (source and insight paths), existing theme titles, optional
 focus, output language, taxonomy, today. Read `${CLAUDE_PLUGIN_ROOT}/skills/vault/references/note-formats.md` (synthesis template, section 4) now.
-`<script>` = `python "${CLAUDE_PLUGIN_ROOT}/skills/vault/scripts/verbatim.py"`, run from the project root.
+`<script>` = `python "${CLAUDE_PLUGIN_ROOT}/scripts/verbatim.py"`, run from the project root.
 
 ## Method
 
@@ -48,7 +48,7 @@ person. After writing, run `<script> verify-quotes <job-id>` (it checks against 
 
 Write to `<job>/files/synthesis/<slug>.md` (slug via `<script> slug`; check `synthesis/` in the vault
 for collisions and report them as possible duplicates). Seal with
-`python "${CLAUDE_PLUGIN_ROOT}/skills/vault/scripts/verbatim.py" staging seal <job-id>`.
+`python "${CLAUDE_PLUGIN_ROOT}/scripts/verbatim.py" staging seal <job-id>`.
 
 Report back, one line per theme: `title - confidence - N/M participants - supporters`, then
 `Skipped (already covered): ...` and the job id. Do not apply.

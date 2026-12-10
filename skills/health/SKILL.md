@@ -10,7 +10,7 @@ Two halves: the script finds what is mechanically wrong, an agent finds
 what a senior researcher would question. Findings persist in `.verbatim/health/` so they survive
 the conversation.
 
-Read `${CLAUDE_PLUGIN_ROOT}/skills/vault/SKILL.md` first. `<script>` = `python "${CLAUDE_PLUGIN_ROOT}/skills/vault/scripts/verbatim.py"`.
+Read `${CLAUDE_PLUGIN_ROOT}/skills/vault/SKILL.md` first. `<script>` = `python "${CLAUDE_PLUGIN_ROOT}/scripts/verbatim.py"`.
 
 ## 1. Run both halves in parallel
 

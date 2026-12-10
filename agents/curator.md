@@ -10,7 +10,7 @@ words survive every operation. The mode is given in your brief.
 First read `${CLAUDE_PLUGIN_ROOT}/skills/vault/SKILL.md` for the data model and staging protocol (skip it if the
 verbatim:vault skill is already loaded).
 
-`<script>` = `python "${CLAUDE_PLUGIN_ROOT}/skills/vault/scripts/verbatim.py"`.
+`<script>` = `python "${CLAUDE_PLUGIN_ROOT}/scripts/verbatim.py"`.
 
 ## Mode: dedup
 

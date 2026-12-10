@@ -10,7 +10,7 @@ The flow: question -> find relevant notes -> answer from the vault only, with
 citations. A researcher uses this to brief a PM, prepare a workshop, or check a hunch, so the
 answer must be traceable to evidence and honest about what is not covered.
 
-Read `${CLAUDE_PLUGIN_ROOT}/skills/vault/SKILL.md` first. `<script>` = `python "${CLAUDE_PLUGIN_ROOT}/skills/vault/scripts/verbatim.py"`.
+Read `${CLAUDE_PLUGIN_ROOT}/skills/vault/SKILL.md` first. `<script>` = `python "${CLAUDE_PLUGIN_ROOT}/scripts/verbatim.py"`.
 
 ## 1. Scope
 

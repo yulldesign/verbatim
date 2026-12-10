@@ -10,7 +10,7 @@ Interviews repeat each other, which is good evidence - but the
 same finding written five times hides how strong it is. Merging turns five weak notes into one
 strong note that lists every supporting participant.
 
-Read `${CLAUDE_PLUGIN_ROOT}/skills/vault/SKILL.md` first. `<script>` = `python "${CLAUDE_PLUGIN_ROOT}/skills/vault/scripts/verbatim.py"`.
+Read `${CLAUDE_PLUGIN_ROOT}/skills/vault/SKILL.md` first. `<script>` = `python "${CLAUDE_PLUGIN_ROOT}/scripts/verbatim.py"`.
 
 ## 1. Detect
 

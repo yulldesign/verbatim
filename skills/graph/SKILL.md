@@ -9,7 +9,7 @@ argument-hint: "[view | index | connect] [--project <name>]"
 The graph is the vault's links made visible: insight -> source -> transcript via `source_ref`,
 synthesis -> evidence via `related`, and `[[wikilinks]]` in bodies.
 
-Read `${CLAUDE_PLUGIN_ROOT}/skills/vault/SKILL.md` first. `<script>` = `python "${CLAUDE_PLUGIN_ROOT}/skills/vault/scripts/verbatim.py"`.
+Read `${CLAUDE_PLUGIN_ROOT}/skills/vault/SKILL.md` first. `<script>` = `python "${CLAUDE_PLUGIN_ROOT}/scripts/verbatim.py"`.
 
 ## view (default)
 1. `<script> graph-html --out exports/graph.html` (add `--project <name>`; Notion: `--notes-json`).

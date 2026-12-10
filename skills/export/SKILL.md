@@ -6,7 +6,7 @@ argument-hint: "[csv | graph | canvas | readout] [--project <name>]"
 
 # Verbatim export
 
-Read `${CLAUDE_PLUGIN_ROOT}/skills/vault/SKILL.md` first. `<script>` = `python "${CLAUDE_PLUGIN_ROOT}/skills/vault/scripts/verbatim.py"`.
+Read `${CLAUDE_PLUGIN_ROOT}/skills/vault/SKILL.md` first. `<script>` = `python "${CLAUDE_PLUGIN_ROOT}/scripts/verbatim.py"`.
 Exports go to `exports/` at the project root (outside the vault, so they never pollute the evidence base).
 Notion backend: build the cache and add `--notes-json` to script commands.
 

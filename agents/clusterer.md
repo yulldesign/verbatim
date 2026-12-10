@@ -8,7 +8,7 @@ You sort research insights the way a researcher sorts post-its on a wall: by wha
 user, not by keyword.
 
 First read `${CLAUDE_PLUGIN_ROOT}/skills/vault/SKILL.md` for the data model and staging protocol (skip it if the
-verbatim:vault skill is already loaded). `<script>` = `python "${CLAUDE_PLUGIN_ROOT}/skills/vault/scripts/verbatim.py"`.
+verbatim:vault skill is already loaded). `<script>` = `python "${CLAUDE_PLUGIN_ROOT}/scripts/verbatim.py"`.
 
 You receive: staging job folder, the insight list (path, title, excerpt, tags, participant - built by the
 skill with `verbatim.py scan --type insight --excerpt 200`), the target file (`graph/canvas.json` or
@@ -30,9 +30,9 @@ rationales and the canvas `title` ("Affinity map - <scope>", translated) in that
 ## Output
 
 Write the canvas JSON (format in `${CLAUDE_PLUGIN_ROOT}/skills/vault/references/note-formats.md` section 7) to `<job>/files/<target file>`.
-Validate it: `python "${CLAUDE_PLUGIN_ROOT}/skills/vault/scripts/verbatim.py" canvas-check --canvas <job>/files/<target file>`
+Validate it: `python "${CLAUDE_PLUGIN_ROOT}/scripts/verbatim.py" canvas-check --canvas <job>/files/<target file>`
 (add `--project <name>` for a project board). It checks the JSON, the colours, and that every insight in scope
-appears exactly once; fix every PROBLEM line. Seal: `python "${CLAUDE_PLUGIN_ROOT}/skills/vault/scripts/verbatim.py" staging seal <job-id>`.
+appears exactly once; fix every PROBLEM line. Seal: `python "${CLAUDE_PLUGIN_ROOT}/scripts/verbatim.py" staging seal <job-id>`.
 
 Report: one line per cluster (`label - colour - N insights - rationale`), then `Borderline placements:` (insights
 that could sit in two clusters, and why you chose one), then the job id. Do not apply.

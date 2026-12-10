@@ -9,7 +9,7 @@ argument-hint: "[--project <name>] [--focus <topic>]"
 A synthesis note is a claim about the population, not about one
 person, so it must rest on several sources and say who supports it and who does not.
 
-Read `${CLAUDE_PLUGIN_ROOT}/skills/vault/SKILL.md` first. `<script>` = `python "${CLAUDE_PLUGIN_ROOT}/skills/vault/scripts/verbatim.py"`.
+Read `${CLAUDE_PLUGIN_ROOT}/skills/vault/SKILL.md` first. `<script>` = `python "${CLAUDE_PLUGIN_ROOT}/scripts/verbatim.py"`.
 
 ## 1. Prepare the input
 

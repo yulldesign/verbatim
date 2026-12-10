@@ -10,7 +10,7 @@ researcher question it in natural language. This skill is the entry point: show 
 things stand, then route.
 
 Read `${CLAUDE_PLUGIN_ROOT}/skills/vault/SKILL.md` first if it is not already loaded - it defines the
-config, the note types and the script used below. `<script>` = `python "${CLAUDE_PLUGIN_ROOT}/skills/vault/scripts/verbatim.py"`.
+config, the note types and the script used below. `<script>` = `python "${CLAUDE_PLUGIN_ROOT}/scripts/verbatim.py"`.
 
 ## 1. Status
 

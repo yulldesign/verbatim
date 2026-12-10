@@ -351,7 +351,7 @@ parallel. They only propose; only the main conversation applies, after your appr
 | `verbatim:curator` | Duplicates, merges, typed connections | merge, graph |
 | `verbatim:clusterer` | Affinity map | canvas |
 
-**Script** (`skills/vault/scripts/verbatim.py`): everything that must be exact rather than
+**Script** (`scripts/verbatim.py`): everything that must be exact rather than
 plausible. It counts, checks links and frontmatter, finds duplicates by similarity, groups tags, applies staging
 jobs, verifies quotes and exports. It runs instantly and uses no tokens.
 
@@ -476,7 +476,7 @@ Several studies: one folder, and therefore one config, per study. Or several vau
 The skills call it for you, but you can also run it by hand from a project:
 
 ```bash
-python "<plugin>/skills/vault/scripts/verbatim.py" --help
+python "<plugin>/scripts/verbatim.py" --help
 ```
 
 `<plugin>` is the installed plugin's folder; `claude plugin details verbatim` tells you where it is.
@@ -574,8 +574,10 @@ verbatim/                        repository root = the plugin, and its marketpla
 ├── .claude-plugin/
 │   ├── plugin.json              plugin manifest
 │   └── marketplace.json         marketplace manifest (source: "./")
-├── skills/                      14 commands + vault (model, references, script)
+├── skills/                      14 commands + vault (the shared model and its references)
 ├── agents/                      6 subagents
+├── scripts/
+│   └── verbatim.py              the deterministic helper every skill calls
 ├── README.md                    this documentation
 ├── PRIVACY.md                   privacy policy
 ├── examples/

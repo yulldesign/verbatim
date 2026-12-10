@@ -105,7 +105,7 @@ Subagents only stage. Applying is the main conversation's job, because only it c
 
 ## 5. The helper script
 
-`<script>` = `python "${CLAUDE_PLUGIN_ROOT}/skills/vault/scripts/verbatim.py"` (run from the project root, or
+`<script>` = `python "${CLAUDE_PLUGIN_ROOT}/scripts/verbatim.py"` (run from the project root, or
 anywhere below it - it finds `verbatim.config.json` itself; on macOS/Linux use `python3` if `python` is not
 found). Python 3.9+, standard library only. Prefer it to doing these by hand: it is
 exact, fast and does not spend tokens.
